@@ -41,7 +41,7 @@ def login():
         flash("El email no esta registrado", "login")
         return redirect("/")
     if not bcrypt.checkpw(data["password"].encode(), usuario.password.encode()):
-        flash("La contrasena es incorrecta", "login")
+        flash("La Contraseña es incorrecta", "login")
         return redirect("/")
     session["usuario_id"] = usuario.id
     return redirect("/dashboard")

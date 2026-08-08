@@ -51,10 +51,10 @@ class Usuario:
             flash("El email ya esta registrado", "registro")
             es_valido = False
         if len(data["password"]) < 1:
-            flash("La contrasena es obligatoria", "registro")
+            flash("La Contraseña es obligatoria", "registro")
             es_valido = False
         if data["password"] != data["confirmar"]:
-            flash("La contrasena y confirmacion deben ser iguales", "registro")
+            flash("La Contraseña y confirmacion deben ser iguales", "registro")
             es_valido = False
         return es_valido
 
