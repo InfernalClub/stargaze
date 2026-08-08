@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Stargaze</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Stargaze</h1>
+        <div class="auth-contenedor">
+            <div class="card">
+                <h3>Registro</h3>
+                {% with mensajes = get_flashed_messages(category_filter=["registro"]) %}
+                    {% for mensaje in mensajes %}
+                        <p class="error">{{ mensaje }}</p>
+                    {% endfor %}
+                {% endwith %}
+                <form action="/registro" method="POST">
+                    <label>Nombre</label>
+                    <input type="text" name="nombre">
+                    <label>Apellido</label>
+                    <input type="text" name="apellido">
+                    <label>E-mail</label>
+                    <input type="email" name="email">
+                    <label>Contrasena</label>
+                    <input type="password" name="password">
+                    <label>Conf. Contrasena</label>
+                    <input type="password" name="confirmar">
+                    <button type="submit" class="btn btn-primary">Registrar</button>
+                </form>
+            </div>
+            <div class="card">
+                <h3>Inicio de Sesion</h3>
+                {% with mensajes = get_flashed_messages(category_filter=["login"]) %}
+                    {% for mensaje in mensajes %}
+                        <p class="error">{{ mensaje }}</p>
+                    {% endfor %}
+                {% endwith %}
+                <form action="/login" method="POST">
+                    <label>E-mail</label>
+                    <input type="email" name="email">
+                    <label>Contrasena</label>
+                    <input type="password" name="password">
+                    <button type="submit" class="btn btn-primary">Iniciar Sesion</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

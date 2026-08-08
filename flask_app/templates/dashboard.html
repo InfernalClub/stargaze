@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Stargaze</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="contenedor">
+        <div class="top-bar">
+            <h1>Bienvenido {{ usuario.nombre }}</h1>
+            <a href="/logout" class="btn btn-outline">Cerrar Sesion</a>
+        </div>
+
+        <div class="card">
+            <h3>Nueva publicacion</h3>
+            {% with mensajes = get_flashed_messages(category_filter=["publicacion"]) %}
+                {% for mensaje in mensajes %}
+                    <p class="error">{{ mensaje }}</p>
+                {% endfor %}
+            {% endwith %}
+            <form action="/publicaciones/crear" method="POST">
+                <label>Nombre de Estrella/Constelacion</label>
+                <input type="text" name="nombre">
+                <label>Fecha de Encuentro</label>
+                <input type="date" name="fecha_encuentro">
+                <label>Lugar de Encuentro</label>
+                <input type="text" name="lugar_encuentro">
+                <label>Descripcion del encuentro</label>
+                <textarea name="descripcion"></textarea>
+                <button type="submit" class="btn btn-primary">Compartir</button>
+            </form>
+        </div>
+
+        <h2>Todas las observaciones de estrellas</h2>
+
+        <div class="card">
+            {% for publicacion in publicaciones %}
+                <div class="publicacion">
+                    <div class="publicacion-header">
+                        <h3 class="publicacion-titulo">{{ publicacion.nombre }}</h3>
+                        {% if publicacion.usuario_id == usuario.id %}
+                            <div class="publicacion-acciones">
+                                <a href="/editar/{{ publicacion.id }}" class="btn btn-outline">Editar</a>
+                                <a href="/publicaciones/eliminar/{{ publicacion.id }}" class="btn btn-danger">Borrar</a>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <p class="publicacion-meta"><strong>{{ publicacion.usuario_nombre }}</strong> {{ publicacion.fecha_encuentro }} {{ publicacion.lugar_encuentro }}</p>
+                    <p>{{ publicacion.descripcion }}</p>
+                    <div class="publicacion-footer">
+                        <span>Me gusta: {{ publicacion.total_likes }}</span>
+                        {% if publicacion.usuario_dio_like == 0 %}
+                            <a href="/publicaciones/like/{{ publicacion.id }}" class="btn btn-outline">Me gusta</a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
